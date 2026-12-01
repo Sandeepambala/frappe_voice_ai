@@ -1,0 +1,148 @@
+{
+  "doctype": "DocType",
+  "name": "Voice Reminder Rule",
+  "module": "Voice AI",
+  "engine": "InnoDB",
+  "autoname": "field:rule_name",
+  "naming_rule": "By fieldname",
+  "track_changes": 1,
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Accounts User",
+      "read": 1
+    }
+  ],
+  "fields": [
+    {
+      "fieldname": "rule_name",
+      "label": "Rule Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "0",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "voice_agent",
+      "label": "Voice Agent",
+      "fieldtype": "Link",
+      "options": "Voice Agent",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "follow_up_user",
+      "label": "Follow-up User",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "description": "Gets the ToDo when a call needs finance follow-up."
+    },
+    {
+      "fieldname": "consent_confirmed",
+      "label": "Customers in scope agreed to recorded reminder calls",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "filters_section",
+      "label": "Which Invoices",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company"
+    },
+    {
+      "fieldname": "customer_group",
+      "label": "Customer Group",
+      "fieldtype": "Link",
+      "options": "Customer Group"
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "days_after_due",
+      "label": "Days After Due Date",
+      "fieldtype": "Int",
+      "default": "3",
+      "non_negative": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "min_outstanding",
+      "label": "Minimum Outstanding",
+      "fieldtype": "Float",
+      "default": "0",
+      "non_negative": 1
+    },
+    {
+      "fieldname": "attempts_section",
+      "label": "Attempts",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "max_calls",
+      "label": "Max Calls per Invoice",
+      "fieldtype": "Int",
+      "default": "2",
+      "non_negative": 1
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "days_between_calls",
+      "label": "Days Between Calls",
+      "fieldtype": "Int",
+      "default": "3",
+      "non_negative": 1
+    }
+  ],
+  "field_order": [
+    "rule_name",
+    "enabled",
+    "voice_agent",
+    "column_break_1",
+    "follow_up_user",
+    "consent_confirmed",
+    "filters_section",
+    "company",
+    "customer_group",
+    "column_break_2",
+    "days_after_due",
+    "min_outstanding",
+    "attempts_section",
+    "max_calls",
+    "column_break_3",
+    "days_between_calls"
+  ]
+}

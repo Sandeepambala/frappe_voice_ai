@@ -1,0 +1,261 @@
+{
+  "doctype": "DocType",
+  "name": "Voice Agent",
+  "module": "Voice AI",
+  "engine": "InnoDB",
+  "autoname": "field:agent_name",
+  "naming_rule": "By fieldname",
+  "track_changes": 1,
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Accounts User",
+      "read": 1
+    }
+  ],
+  "fields": [
+    {
+      "fieldname": "agent_name",
+      "label": "Agent Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "provider",
+      "label": "Provider",
+      "fieldtype": "Select",
+      "options": "ElevenLabs\nBolna",
+      "default": "ElevenLabs",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "verification",
+      "label": "Before Sharing Amounts",
+      "fieldtype": "Select",
+      "options": "Confirm Contact Name\nRead Invoice Reference\nNo Verification",
+      "default": "Confirm Contact Name",
+      "reqd": 1,
+      "description": "How the agent checks it is talking to the right person before it shares the amount and due date."
+    },
+    {
+      "fieldname": "conversation_section",
+      "label": "Conversation",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "first_message",
+      "label": "First Message",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "default": "Hello, this is the automated payment reminder assistant from {{company}}. This call is recorded. Am I speaking with {{contact_name}}?"
+    },
+    {
+      "fieldname": "system_prompt",
+      "label": "Instructions",
+      "fieldtype": "Code",
+      "options": "Markdown",
+      "reqd": 1,
+      "default": "You are a polite, calm payment reminder assistant calling on behalf of {{company}}.\nYou are speaking to {{contact_name}} at {{customer_name}} about invoice {{invoice_reference}}.\n\nGoal: remind them about the unpaid balance and get a clear commitment.\n- Keep sentences short. One question at a time.\n- If they agree to pay, ask for the exact date and repeat it back as a calendar date.\n- If they say it is already paid, ask when and how, and say finance will check.\n- If they dispute the invoice, ask briefly what is wrong and say finance will call back.\n- If they are busy, ask for a good time to call back.\n- Never ask for card, bank or OTP details. Never threaten or pressure.",
+      "description": "ERPNext adds the verification, invoice lookup and opt-out rules automatically."
+    },
+    {
+      "fieldname": "variables_help",
+      "fieldtype": "HTML",
+      "options": "<p class='text-muted small'>Variables you can use: <code>{{customer_name}}</code> <code>{{contact_name}}</code> <code>{{company}}</code> <code>{{invoice_reference}}</code> <code>{{today}}</code>. With <b>No Verification</b> these are also available: <code>{{outstanding}}</code> <code>{{currency}}</code> <code>{{due_date}}</code> <code>{{days_overdue}}</code>.</p>"
+    },
+    {
+      "fieldname": "voice_section",
+      "label": "Voice and Model",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "language",
+      "label": "Language",
+      "fieldtype": "Data",
+      "default": "en",
+      "reqd": 1,
+      "description": "ISO code, for example en, hi, gu."
+    },
+    {
+      "fieldname": "voice_id",
+      "label": "Voice ID",
+      "fieldtype": "Data",
+      "description": "Provider voice ID. Leave blank for the provider default."
+    },
+    {
+      "fieldname": "voice_name",
+      "label": "Voice Name",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "llm",
+      "label": "LLM",
+      "fieldtype": "Data",
+      "description": "Optional model ID, for example gemini-2.5-flash. Leave blank for the provider default."
+    },
+    {
+      "fieldname": "language_switching",
+      "label": "Switch Between English and Hindi",
+      "fieldtype": "Check",
+      "default": "1",
+      "description": "Understands mixed Hindi and English and replies in the language the customer speaks."
+    },
+    {
+      "fieldname": "bolna_from_number",
+      "label": "Bolna Caller Number",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.provider==='Bolna'",
+      "description": "International format. Leave blank to use the Bolna default number."
+    },
+    {
+      "fieldname": "phone_number_id",
+      "label": "ElevenLabs Phone Number ID",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.provider==='ElevenLabs'",
+      "description": "ID of the number imported in ElevenLabs. Needed only for real phone calls."
+    },
+    {
+      "fieldname": "style_section",
+      "label": "Speaking Style",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "stability",
+      "label": "Voice Stability",
+      "fieldtype": "Float",
+      "default": "0.4",
+      "description": "0 to 1. Lower sounds more expressive and emotional, higher sounds steadier."
+    },
+    {
+      "fieldname": "style",
+      "label": "Expressiveness",
+      "fieldtype": "Float",
+      "default": "0.3",
+      "description": "0 to 1. Adds emotion and emphasis. Above 0.5 can sound exaggerated."
+    },
+    {
+      "fieldname": "column_break_style",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "speed",
+      "label": "Speaking Speed",
+      "fieldtype": "Float",
+      "default": "1.0",
+      "description": "0.7 to 1.2."
+    },
+    {
+      "fieldname": "interrupt_after_words",
+      "label": "Stop Talking After Customer Says (words)",
+      "fieldtype": "Int",
+      "default": "1",
+      "description": "The agent stops speaking once the customer says this many words."
+    },
+    {
+      "fieldname": "sync_section",
+      "label": "Provider Sync",
+      "fieldtype": "Section Break",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "provider_agent_id",
+      "label": "Provider Agent ID",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "synced_on",
+      "label": "Synced On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "sync_error",
+      "label": "Sync Error",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "lookup_tool_id",
+      "label": "Lookup Tool ID",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "opt_out_tool_id",
+      "label": "Opt Out Tool ID",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "hidden": 1
+    }
+  ],
+  "field_order": [
+    "agent_name",
+    "provider",
+    "column_break_1",
+    "enabled",
+    "verification",
+    "conversation_section",
+    "first_message",
+    "system_prompt",
+    "variables_help",
+    "voice_section",
+    "language",
+    "voice_id",
+    "voice_name",
+    "column_break_2",
+    "llm",
+    "language_switching",
+    "bolna_from_number",
+    "phone_number_id",
+    "style_section",
+    "stability",
+    "style",
+    "column_break_style",
+    "speed",
+    "interrupt_after_words",
+    "sync_section",
+    "provider_agent_id",
+    "synced_on",
+    "column_break_3",
+    "sync_error",
+    "lookup_tool_id",
+    "opt_out_tool_id"
+  ]
+}

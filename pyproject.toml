@@ -1,0 +1,13 @@
+[project]
+name = "frappe_voice_ai"
+version = "0.1.0"
+description = "Conversational payment reminders for ERPNext"
+requires-python = ">=3.10"
+dependencies = ["requests"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+frappe_voice_ai = ["**/*.json", "**/*.js", "*.txt"]

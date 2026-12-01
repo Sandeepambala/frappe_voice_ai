@@ -1,0 +1,83 @@
+{
+  "doctype": "DocType",
+  "name": "Voice AI Settings",
+  "module": "Voice AI",
+  "engine": "InnoDB",
+  "field_order": [
+    "enabled",
+    "default_voice_agent",
+    "provider",
+    "bolna_agent_id",
+    "bolna_from_number",
+    "agent_id",
+    "agent_phone_number_id",
+    "calling_start",
+    "calling_end"
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1
+    }
+  ],
+  "issingle": 1,
+  "fields": [
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "default_voice_agent",
+      "label": "Default Voice Agent",
+      "fieldtype": "Link",
+      "options": "Voice Agent",
+      "description": "Used by the Schedule Voice Reminder button. The fields below are the older manual setup."
+    },
+    {
+      "fieldname": "provider",
+      "label": "Provider",
+      "fieldtype": "Select",
+      "options": "ElevenLabs\nBolna",
+      "default": "ElevenLabs"
+    },
+    {
+      "fieldname": "bolna_agent_id",
+      "label": "Bolna Agent ID",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.provider==='Bolna'"
+    },
+    {
+      "fieldname": "bolna_from_number",
+      "label": "Bolna Caller Number",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.provider==='Bolna'"
+    },
+    {
+      "fieldname": "agent_id",
+      "label": "Agent Id",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "agent_phone_number_id",
+      "label": "Agent Phone Number Id",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "calling_start",
+      "label": "Calling Start",
+      "fieldtype": "Time",
+      "default": "09:00:00",
+      "reqd": 1
+    },
+    {
+      "fieldname": "calling_end",
+      "label": "Calling End",
+      "fieldtype": "Time",
+      "default": "18:00:00",
+      "reqd": 1
+    }
+  ]
+}

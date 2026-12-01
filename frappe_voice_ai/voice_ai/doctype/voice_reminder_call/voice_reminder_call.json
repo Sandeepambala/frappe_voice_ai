@@ -1,0 +1,186 @@
+{
+  "doctype": "DocType",
+  "name": "Voice Reminder Call",
+  "module": "Voice AI",
+  "engine": "InnoDB",
+  "field_order": [
+    "sales_invoice",
+    "provider",
+    "voice_agent",
+    "voice_reminder_rule",
+    "is_test",
+    "follow_up_user",
+    "phone",
+    "scheduled_at",
+    "status",
+    "conversation_id",
+    "agent_id",
+    "contact_verified",
+    "outcome",
+    "promised_payment_date",
+    "summary",
+    "transcript",
+    "recording",
+    "recording_player",
+    "recording_attempts",
+    "recording_error",
+    "status_detail",
+    "verification_attempts"
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Accounts User",
+      "read": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "autoname": "hash",
+  "sort_field": "scheduled_at",
+  "sort_order": "DESC",
+  "track_changes": 0,
+  "fields": [
+    {
+      "fieldname": "sales_invoice",
+      "label": "Sales Invoice",
+      "fieldtype": "Link",
+      "options": "Sales Invoice",
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "provider",
+      "label": "Provider",
+      "fieldtype": "Select",
+      "options": "ElevenLabs\nBolna",
+      "default": "ElevenLabs"
+    },
+    {
+      "fieldname": "voice_agent",
+      "label": "Voice Agent",
+      "fieldtype": "Link",
+      "options": "Voice Agent",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "voice_reminder_rule",
+      "label": "Rule",
+      "fieldtype": "Link",
+      "options": "Voice Reminder Rule",
+      "read_only": 1
+    },
+    {
+      "fieldname": "is_test",
+      "label": "Simulated Test",
+      "fieldtype": "Check",
+      "read_only": 1
+    },
+    {
+      "fieldname": "follow_up_user",
+      "label": "Follow-up User",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "phone",
+      "label": "Phone",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "scheduled_at",
+      "label": "Scheduled At",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Scheduled\nStarting\nCalling\nCompleted\nFailed\nSkipped\nNeeds Review",
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "conversation_id",
+      "label": "Conversation Id",
+      "fieldtype": "Data",
+      "unique": 1
+    },
+    {
+      "fieldname": "agent_id",
+      "label": "Agent Id",
+      "fieldtype": "Data",
+      "hidden": 1
+    },
+    {
+      "fieldname": "contact_verified",
+      "label": "Contact Verified",
+      "fieldtype": "Check",
+      "hidden": 1
+    },
+    {
+      "fieldname": "outcome",
+      "label": "Outcome",
+      "fieldtype": "Data",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "promised_payment_date",
+      "label": "Promised Payment Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "summary",
+      "label": "Summary",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "transcript",
+      "label": "Transcript",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "recording",
+      "label": "Recording",
+      "fieldtype": "Attach"
+    },
+    {
+      "fieldname": "recording_player",
+      "label": "Recording Player",
+      "fieldtype": "HTML"
+    },
+    {
+      "fieldname": "recording_attempts",
+      "label": "Recording Attempts",
+      "fieldtype": "Int",
+      "hidden": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "recording_error",
+      "label": "Recording Error",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "status_detail",
+      "label": "Status Detail",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "verification_attempts",
+      "label": "Verification Attempts",
+      "fieldtype": "Int",
+      "hidden": 1,
+      "default": "0"
+    }
+  ]
+}
